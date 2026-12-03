@@ -1,0 +1,9 @@
+---
+import house from '../assets/house.svg?raw';
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<div class={`house ${cls}`} set:html={house} />
+<style>
+  .house :global(svg) { width: 100%; height: auto; }
+</style>

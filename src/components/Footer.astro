@@ -1,0 +1,91 @@
+---
+import Isotipo from './Isotipo.astro';
+import Arrow from './Arrow.astro';
+const small = ['Våre kontorer', 'Få verdivurdering', 'Råd og inspirasjon', 'Aktuelt', 'Karriere', 'Presse', 'Om oss', 'Kontakt'];
+---
+<section class="newsletter" id="nyhetsbrev" aria-labelledby="nl-title">
+  <div class="container nl-inner">
+    <div>
+      <p class="eyebrow nl-eyebrow">Nyhetsbrev</p>
+      <h2 id="nl-title" class="display h-md">Meld deg på vårt nyhetsbrev</h2>
+      <p class="nl-sub">Boligtips, markedsinnsikt og nye boliger – rett i innboksen.</p>
+    </div>
+    <form class="nl-form on-light" data-fake-form novalidate>
+      <div class="form-body nl-fields">
+        <label class="field"><input name="fornavn" required placeholder=" " autocomplete="given-name" /><span>Fornavn*</span></label>
+        <label class="field"><input name="etternavn" required placeholder=" " autocomplete="family-name" /><span>Etternavn*</span></label>
+        <label class="field"><input name="epost" type="email" required placeholder=" " autocomplete="email" /><span>E-post*</span></label>
+        <button class="btn btn--dark" type="submit">Send <Arrow /></button>
+      </div>
+      <p class="form-success" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5 9-10"/></svg> Takk! Du er nå påmeldt nyhetsbrevet.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="f-grid">
+      <a href="/" class="f-brand" aria-label="Til forsiden"><Isotipo class="f-mark" /></a>
+      <ul class="f-big">
+        <li><a href="/kjop-bolig"><Arrow /> <span>Kjøp bolig</span></a></li>
+        <li><a href="/selg-bolig"><Arrow /> <span>Selg bolig</span></a></li>
+        <li><a class="is-placeholder"><Arrow /> <span>Finn megler</span></a></li>
+      </ul>
+      <ul class="f-small">
+        {small.map((s) => <li><a class="is-placeholder"><span class="u-line">{s}</span></a></li>)}
+      </ul>
+      <div class="f-office">
+        <img src="/img/emblem-aurskog.svg" alt="Aktiv Aurskog" width="120" height="122" loading="lazy" />
+        <div>
+          <p class="mono accent">Aktiv Aurskog</p>
+          <p>Aurskog senter, Aurskog</p>
+          <p><a href="tel:63854010" class="u-line">63 85 40 10</a></p>
+          <p class="muted small">Bankenes Boligmegler AS avdeling Aurskog<br />Org. nr. 981 129 792</p>
+        </div>
+      </div>
+    </div>
+    <div class="f-bottom mono">
+      <span>Aktiv Eiendomsmegling © 2026</span>
+      <a class="is-placeholder">Prisliste</a>
+      <a class="is-placeholder">Personvern</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .newsletter { background: var(--peach); color: var(--ink); padding-block: clamp(3rem, 6vw, 4.5rem); }
+  .nl-inner { display: grid; grid-template-columns: 1fr 1.3fr; gap: 2rem 4rem; align-items: center; }
+  .nl-eyebrow { color: var(--orange-dark); margin-bottom: 0.8rem; }
+  .nl-sub { margin-top: 0.8rem; color: rgba(25, 12, 4, 0.7); }
+  .nl-fields { display: grid; grid-template-columns: 1fr 1fr 1.3fr auto; gap: 0.6rem; }
+
+  .site-footer { background: var(--bg); padding-block: clamp(3.5rem, 7vw, 6rem) 1.5rem; }
+  .f-grid { display: grid; grid-template-columns: 0.6fr 1.4fr 1fr 1.4fr; gap: 2.5rem; align-items: start; }
+  .f-mark { width: 64px; color: var(--cream); transition: color 0.3s; }
+  .f-brand:hover .f-mark { color: var(--orange); }
+  .f-big { display: grid; gap: 0.3rem; }
+  .f-big a { display: inline-flex; align-items: center; gap: 0.9rem; font-family: var(--f-display); font-size: clamp(1.8rem, 2.6vw, 2.5rem); line-height: 1.15; }
+  .f-big svg { width: 20px; color: var(--orange); transition: transform 0.35s var(--ease); }
+  .f-big a:hover svg { transform: translateX(6px); }
+  .f-big a:hover span { color: var(--orange); }
+  .f-big span { transition: color 0.25s; }
+  .f-small { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem 1.2rem; font-size: 0.95rem; color: var(--muted); padding-top: 0.6rem; }
+  .f-small a:hover { color: var(--cream); }
+  .f-office { display: grid; grid-template-columns: 96px 1fr; gap: 1.2rem; font-size: 0.95rem; padding-top: 0.4rem; }
+  .f-office img { width: 96px; }
+  .f-office p + p { margin-top: 0.25rem; }
+  .small { font-size: 0.82rem; margin-top: 0.7rem !important; line-height: 1.45; }
+  .is-placeholder { cursor: default; }
+  .f-bottom { display: flex; justify-content: space-between; gap: 1rem; margin-top: clamp(3rem, 6vw, 5rem); padding-top: 1.2rem; border-top: 1px solid var(--line); color: var(--muted); }
+  .f-bottom a:hover { color: var(--cream); }
+
+  @media (max-width: 1100px) {
+    .f-grid { grid-template-columns: 1fr 1fr; }
+    .nl-inner { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 700px) {
+    .nl-fields { grid-template-columns: 1fr; }
+    .f-grid { grid-template-columns: 1fr; }
+    .f-bottom { flex-direction: column; }
+  }
+</style>

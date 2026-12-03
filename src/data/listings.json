@@ -1,0 +1,74 @@
+[
+ {
+  "address": "Knut Alvssons vei 39",
+  "place": "Oslo",
+  "price": 4700000,
+  "bra": 50,
+  "bedrooms": 2,
+  "img": "/img/listings/oslo-knut-alvssons-vei-39-122969411.webp",
+  "href": "https://aktiv.no/bolig/boliger-til-salgs/oslo-knut-alvssons-vei-39-122969411"
+ },
+ {
+  "address": "Harald Posts vei 41D",
+  "place": "Aurskog",
+  "price": 3350000,
+  "bra": 87,
+  "bedrooms": 2,
+  "img": "/img/listings/aurskog-harald-posts-vei-41d-122939893.webp",
+  "href": "https://aktiv.no/bolig/boliger-til-salgs/aurskog-harald-posts-vei-41d-122939893"
+ },
+ {
+  "address": "Borstadveien 8 B",
+  "place": "Aurskog",
+  "price": 3190000,
+  "bra": 151,
+  "bedrooms": 3,
+  "img": "/img/listings/aurskog-borstadveien-8-b-123271457.webp",
+  "href": "https://aktiv.no/bolig/boliger-til-salgs/aurskog-borstadveien-8-b-123271457"
+ },
+ {
+  "address": "Grøtliveien 21",
+  "place": "Aurskog",
+  "price": 3750000,
+  "bra": 162,
+  "bedrooms": 3,
+  "img": "/img/listings/aurskog-grotliveien-21-123091069.webp",
+  "href": "https://aktiv.no/bolig/boliger-til-salgs/aurskog-grotliveien-21-123091069"
+ },
+ {
+  "address": "Linnerudveien 174",
+  "place": "Setskog",
+  "price": 4200000,
+  "bra": 101,
+  "bedrooms": 2,
+  "img": "/img/listings/setskog-linnerudveien-174-122970031.webp",
+  "href": "https://aktiv.no/bolig/boliger-til-salgs/setskog-linnerudveien-174-122970031"
+ },
+ {
+  "address": "Eikebergveien 27",
+  "place": "Aurskog",
+  "price": 3990000,
+  "bra": 189,
+  "bedrooms": 3,
+  "img": "/img/listings/aurskog-eikebergveien-27-122678073.webp",
+  "href": "https://aktiv.no/bolig/boliger-til-salgs/aurskog-eikebergveien-27-122678073"
+ },
+ {
+  "address": "Trampen 11",
+  "place": "Aurskog",
+  "price": 4790000,
+  "bra": 151,
+  "bedrooms": 4,
+  "img": "/img/listings/aurskog-trampen-11-122838775.webp",
+  "href": "https://aktiv.no/bolig/boliger-til-salgs/aurskog-trampen-11-122838775"
+ },
+ {
+  "address": "Tiurveien 16",
+  "place": "Aurskog",
+  "price": 3990000,
+  "bra": 168,
+  "bedrooms": 2,
+  "img": "/img/listings/aurskog-tiurveien-16-122753209.webp",
+  "href": "https://aktiv.no/bolig/boliger-til-salgs/aurskog-tiurveien-16-122753209"
+ }
+]

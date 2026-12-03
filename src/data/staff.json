@@ -1,0 +1,155 @@
+[
+ {
+  "name": "Tommy Breen",
+  "role": "Daglig leder/ Eiendomsmegler MNEF",
+  "email": "tommy.breen@aktiv.no",
+  "phone": "93 22 45 04",
+  "slug": "tommy-breen",
+  "group": "megler",
+  "tel": "93224504"
+ },
+ {
+  "name": "Elene Moseby Torre",
+  "role": "Eiendomsmegler MNEF/Avdelingsleder",
+  "email": "elene.moseby@aktiv.no",
+  "phone": "92 26 16 69",
+  "slug": "elene-moseby-torre",
+  "group": "megler",
+  "tel": "92261669"
+ },
+ {
+  "name": "Alexander Søvik",
+  "role": "Eiendomsmegler MNEF",
+  "email": "alexander.sovik@aktiv.no",
+  "phone": "98 23 96 49",
+  "slug": "alexander-sovik",
+  "group": "megler",
+  "tel": "98239649"
+ },
+ {
+  "name": "Ann Kristin Hoset",
+  "role": "Eiendomsmegler MNEF",
+  "email": "ann.kristin.hoset@aktiv.no",
+  "phone": "98 08 56 92",
+  "slug": "ann-kristin-hoset",
+  "group": "megler",
+  "tel": "98085692"
+ },
+ {
+  "name": "Camilla Haugerudbråten",
+  "role": "Eiendomsmegler MNEF/Fagansvarlig",
+  "email": "camilla.haugerudbraten@aktiv.no",
+  "phone": "93 02 28 75",
+  "slug": "camilla-haugerudbraten",
+  "group": "megler",
+  "tel": "93022875"
+ },
+ {
+  "name": "Espen Skjermo Slorafoss",
+  "role": "Eiendomsmegler MNEF",
+  "email": "ess@aktiv.no",
+  "phone": "92 63 71 36",
+  "slug": "espen-skjermo-slorafoss",
+  "group": "megler",
+  "tel": "92637136"
+ },
+ {
+  "name": "Kenneth Sverre",
+  "role": "Eiendomsmegler MNEF",
+  "email": "kenneth.sverre@aktiv.no",
+  "phone": "93 02 96 13",
+  "slug": "kenneth-sverre",
+  "group": "megler",
+  "tel": "93029613"
+ },
+ {
+  "name": "Knut Magnus Betten",
+  "role": "Eiendomsmegler MNEF",
+  "email": "knut.magnus.betten@aktiv.no",
+  "phone": "90 10 07 21",
+  "slug": "knut-magnus-betten",
+  "group": "megler",
+  "tel": "90100721"
+ },
+ {
+  "name": "Niklas Antonsen",
+  "role": "Eiendomsmegler MNEF",
+  "email": "niklas.antonsen@aktiv.no",
+  "phone": "46 65 67 28",
+  "slug": "niklas-antonsen",
+  "group": "megler",
+  "tel": "46656728"
+ },
+ {
+  "name": "Rolf Wegar Gundersen",
+  "role": "Eiendomsmegler MNEF",
+  "email": "rolf.gundersen@aktiv.no",
+  "phone": "98 25 93 03",
+  "slug": "rolf-wegar-gundersen",
+  "group": "megler",
+  "tel": "98259303"
+ },
+ {
+  "name": "Wenche Roterud",
+  "role": "Eiendomsmegler MNEF",
+  "email": "wenche.roterud@aktiv.no",
+  "phone": "99 01 81 95",
+  "slug": "wenche-roterud",
+  "group": "megler",
+  "tel": "99018195"
+ },
+ {
+  "name": "Vibeke Jensen Gundersen",
+  "role": "Eiendomsmeglerfullmektig",
+  "email": "vibeke.jensen.gundersen@aktiv.no",
+  "phone": "98 61 02 16",
+  "slug": "vibeke-jensen-gundersen",
+  "group": "megler",
+  "tel": "98610216"
+ },
+ {
+  "name": "Eli Grønvold",
+  "role": "Fagansvarlig MNEF / Backoffice",
+  "email": "eli.gronvold@aktiv.no",
+  "phone": "48 22 07 37",
+  "slug": "eli-gronvold",
+  "group": "team",
+  "tel": "48220737"
+ },
+ {
+  "name": "Lill Carina Hanssen",
+  "role": "Fagansvarlig / Backoffice MNEF",
+  "email": "lill.carina.hanssen@aktiv.no",
+  "phone": "45 29 04 41",
+  "slug": "lill-carina-hanssen",
+  "group": "team",
+  "tel": "45290441"
+ },
+ {
+  "name": "Cathrine Aaserud",
+  "role": "Medhjelper",
+  "email": "cathrine.aaserud@aktiv.no",
+  "phone": "91 76 93 17",
+  "slug": "cathrine-aaserud",
+  "group": "team",
+  "tel": "91769317"
+ },
+ {
+  "name": "Stine K. Granerud",
+  "role": "Medhjelper",
+  "email": "stine.granerud@aktiv.no",
+  "phone": "47 31 88 61",
+  "slug": "stine-k-granerud",
+  "group": "team",
+  "tel": "47318861"
+ },
+ {
+  "name": "Anders Andreassen",
+  "role": "Trainee",
+  "email": "anders.andreassen@aktiv.no",
+  "phone": "90 52 80 57",
+  "slug": "anders-andreassen",
+  "group": "team",
+  "tel": "90528057"
+ }
+]

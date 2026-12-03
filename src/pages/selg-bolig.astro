@@ -1,0 +1,269 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Isotipo from '../components/Isotipo.astro';
+import House from '../components/House.astro';
+import staff from '../data/staff.json';
+
+const steps = [
+  { t: 'Befaring', d: 'På befaring går dere nøye gjennom eiendommen. Megler kartlegger muligheter, utfordringer og hvilken målgruppe eiendommen vil være interessant for. Deretter tilpasses salgsprosessen etter dine behov, og megler presenterer fremdriftsplan og anbefalt strategi for salget.' },
+  { t: 'Tilrettelegging', d: 'Megler innhenter alle relevante og lovpålagte opplysninger. På bakgrunn av informasjon fra eier, takstmann og meglers innhenting av opplysninger, utarbeides salgsoppgaven.' },
+  { t: 'Markedsføring', d: 'Hver eiendom er unik, og vi tilpasser alltid markedsføringen etter boligen din. Våre meglere har erfaring og lokalkunnskap til å gi deg råd og veiledning om hvordan din bolig bør markedsføres for å få flest mulig på visning.' },
+  { t: 'Visning', d: 'En vel gjennomført visning er avgjørende for et godt salg. Vi veileder deg i hvordan du bør klargjøre boligen slik at interessentene får et best mulig førsteinntrykk. Megler setter ut visningsskilt og samler aktuelle besøkende i en liste med potensielle kjøpere.' },
+  { t: 'Budrunde', d: 'Etter siste visning ringer megler, så langt det er mulig, alle på visningslisten for å kartlegge hvorvidt boligen er aktuell for interessenten slik at budrunden kan starte. Når bud er mottatt, holder megler deg og dine budgivere løpende informert underveis i prosessen.' },
+  { t: 'Kontrakt', d: 'Kjøpekontrakten regulerer avtaleforholdet mellom kjøper og selger. Når denne og ev. nødvendige hjemmelsdokumenter er signert i kontraktsmøte vil megler forberede overlevering av eiendommen.' },
+  { t: 'Overtakelse', d: 'På overtakelsesdagen møtes selger og kjøper for å gjennomgå eiendommen, avlese strømmåler, vannmåler, kontrollere rydding og rengjøring m.m. Når overtakelsesprotokollen er underskrevet er kjøper formelt eier av eiendommen.' },
+  { t: 'Oppgjør', d: 'Selger sender overtakelsesprotokollen til megler, som starter prosessen med tinglysning og oppgjør. Når hjemmelen til eiendommen er registrert på kjøper, vil megler innfri selgers ev. panteheftelser, kommunale avgifter, fellesutgifter, m.m.' },
+];
+
+const faq = [
+  { q: 'Hva er en verdivurdering?', a: 'Verdivurdering er et estimat fra megler med antatt markedsverdi for din bolig.' },
+  { q: 'Hvem utfører verdivurderingen?', a: 'Våre dyktige meglere gir deg en uforpliktende verdivurdering. De kjenner nabolaget, potensielle kjøpere og vet markedsverdien på akkurat din bolig.' },
+  { q: 'Hvilke faktorer påvirker verdivurderingen?', a: 'Verdivurderingen påvirkes av flere faktorer, blant annet beliggenhet, nærområde, standard, størrelse, planløsning og andre kvaliteter ved boligen.' },
+  { q: 'Når bør jeg skaffe verdivurdering?', a: 'Dersom du allerede eier en bolig, og nå skal ut på boligjakt, er det smart å ha en verdivurdering. Da vet du hvor mye egenkapital du har i eksisterende bolig, og kan raskere slå til når drømmeboligen dukker opp.' },
+  { q: 'Kan verdivurderingen brukes til refinansiering?', a: 'Skal banken benytte verdivurderingen til å gi deg lån, må du ha en e-takst fra megler i tillegg. Denne kan ikke være eldre enn seks måneder.' },
+];
+
+const faces = staff.filter((s) => s.group === 'megler').slice(0, 5);
+---
+<Base title="Selg bolig | Aktiv Aurskog" description="Skal du selge bolig i Aurskog-Høland? Slik foregår salgsprosessen med Aktiv Aurskog – og få en uforpliktende verdivurdering." current="selg">
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <nav class="crumbs mono" aria-label="Brødsmuler"><a href="/" class="u-line">Aktiv Aurskog</a><span>/</span><span aria-current="page">Selg bolig</span></nav>
+      <div class="sh-grid">
+        <div class="sh-text">
+          <h1 class="display h-xl" data-reveal>Skal du<br /><span class="accent">selge bolig?</span></h1>
+          <p class="lead" data-reveal style="--d:.1s">Kjøp og salg av eiendom er for de fleste av oss den største økonomiske transaksjonen vi gjør i livet. Våre lokalkjente meglere sørger for at prosessen gjennomføres på en trygg og effektiv måte.</p>
+          <div class="sh-ctas" data-reveal style="--d:.18s">
+            <a href="#verdivurdering" class="btn">Få verdivurdering <Arrow /></a>
+            <a href="#prosess" class="btn btn--ghost">Se salgsprosessen <Arrow dir="down" /></a>
+          </div>
+        </div>
+        <figure class="figure sh-fig" data-reveal style="--d:.2s">
+          <div class="frame"><img src="/img/handshake.webp" alt="Megler fra Aktiv ønsker velkommen i døren" width="1800" height="1200" fetchpriority="high" /></div>
+          <figcaption class="mono"><span>Fig. 01 — Befaring</span><span>Aktiv Aurskog</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATEMENT -->
+  <section class="statement">
+    <div class="container st-inner">
+      <Isotipo class="st-iso" />
+      <h2 class="display h-lg" data-reveal>Et hjem er mer enn vegger og tak.</h2>
+      <p class="lead" data-reveal style="--d:.1s">Våre meglere jobber for å få frem hele verdien av din bolig og finne den ene kjøperen som har vilje og evne til å betale maksimalt av det boligen er verdt.</p>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section process" id="prosess">
+    <div class="container pr-grid">
+      <aside class="pr-side">
+        <div class="pr-sticky">
+          <p class="eyebrow">Prosess og metode</p>
+          <h2 class="display h-lg">Slik foregår salgs&shy;prosessen</h2>
+          <div class="pr-counter" aria-hidden="true">
+            <span class="display pr-now" data-now>01</span><span class="mono muted">/ 08</span>
+          </div>
+          <div class="pr-bar" aria-hidden="true"><span data-bar></span></div>
+          <p class="pr-current mono accent" data-current>Befaring</p>
+        </div>
+      </aside>
+      <ol class="pr-steps">
+        {steps.map((s, i) => (
+          <li class="pr-step" data-step={i} data-reveal>
+            <span class="pr-num display">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="display h-md">{s.t}</h3>
+              <p class="muted">{s.d}</p>
+              {i === 2 && (
+                <div class="treff">
+                  <p class="mono accent">Aktiv Treff med FINN</p>
+                  <p>Vi samarbeider med FINN om det beste og smarteste produktet for deg som boligselger. Gjennom Aktiv Treff med FINN når vi mange hundre nye interessenter, som vi vet er ute etter din bolig, men som av en eller annen grunn ikke har rukket å se den på FINN enda.</p>
+                </div>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- VALUATION -->
+  <section class="valuation" id="verdivurdering">
+    <div class="container val-grid">
+      <div class="val-text" data-reveal>
+        <p class="eyebrow val-eyebrow">Verdivurdering</p>
+        <h2 class="display h-lg">Hva er boligen din verdt?</h2>
+        <p class="val-lead">Når du vurderer å flytte bør du få en verdivurdering av megler. Da vet du hva boligen din er verdt i dagens marked, og kan slå raskere til når drømmeboligen dukker opp.</p>
+        <House class="val-house" />
+      </div>
+
+      <form class="val-form on-light" data-fake-form novalidate data-reveal style="--d:.1s">
+        <div class="form-body">
+          <p class="mono val-form-title">Få en uforpliktende verdivurdering</p>
+          <div class="form-grid">
+            <label class="field"><input name="fornavn" required placeholder=" " autocomplete="given-name" /><span>Fornavn*</span></label>
+            <label class="field"><input name="etternavn" required placeholder=" " autocomplete="family-name" /><span>Etternavn*</span></label>
+            <label class="field"><input name="telefon" type="tel" required placeholder=" " autocomplete="tel" /><span>Telefon*</span></label>
+            <label class="field"><input name="epost" type="email" required placeholder=" " autocomplete="email" /><span>E-post*</span></label>
+            <label class="field full"><input name="adresse" required placeholder=" " autocomplete="street-address" /><span>Adressen til boligen*</span></label>
+            <label class="field"><input name="postnummer" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder=" " autocomplete="postal-code" /><span>Postnummer*</span></label>
+            <label class="field">
+              <select name="tidspunkt">
+                <option>Så snart som mulig</option>
+                <option>Innen 3 måneder</option>
+                <option>Innen 6 måneder</option>
+                <option>Vet ikke ennå</option>
+              </select>
+              <span>Når vil du selge?</span>
+            </label>
+          </div>
+          <div class="val-foot">
+            <p class="form-note">Helt uforpliktende. En lokal megler tar kontakt med deg.</p>
+            <button type="submit" class="btn btn--dark">Send forespørsel <Arrow /></button>
+          </div>
+        </div>
+        <p class="form-success" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5 9-10"/></svg> Takk! Vi har mottatt forespørselen din og tar kontakt for å avtale verdivurdering.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq">
+    <div class="container faq-grid">
+      <div data-reveal>
+        <p class="eyebrow">Spørsmål og svar</p>
+        <h2 class="display h-lg">Lurer du på noe?</h2>
+        <p class="lead faq-lead">Våre dyktige meglere gir deg en uforpliktende verdivurdering. De kjenner nabolaget, potensielle kjøpere og vet markedsverdien på akkurat din bolig.</p>
+      </div>
+      <div class="faq-list" data-reveal style="--d:.1s">
+        {faq.map((f, i) => (
+          <details open={i === 0}>
+            <summary><span class="display">{f.q}</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p class="muted">{f.a}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- MEGLER CTA -->
+  <section class="finn">
+    <div class="container finn-inner" data-reveal>
+      <div>
+        <p class="eyebrow">Finn megler</p>
+        <h2 class="display h-md">Våre meglere hjelper deg gjennom hele prosessen.</h2>
+      </div>
+      <div class="finn-right">
+        <ul class="faces" aria-label="Noen av våre meglere">
+          {faces.map((p) => <li><img src={`/img/staff/${p.slug}.webp`} alt={p.name} title={p.name} width="640" height="960" loading="lazy" /></li>)}
+          <li class="faces-more mono">+{staff.length - faces.length}</li>
+        </ul>
+        <a href="/#meglere" class="btn">Møt meglerne <Arrow /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-hero { background: var(--ink); padding-top: calc(var(--header-h) + clamp(1.5rem, 3vw, 2.5rem)); padding-bottom: clamp(3rem, 6vw, 5rem); }
+  .crumbs { display: flex; gap: 0.7rem; color: var(--muted); padding-bottom: 0.9rem; border-bottom: 1px solid var(--line); }
+  .crumbs [aria-current] { color: var(--orange); }
+  .sh-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem 4rem; align-items: end; padding-top: clamp(2.5rem, 6vw, 5rem); }
+  .sh-text { display: grid; gap: 1.8rem; }
+  .sh-text .lead { max-width: 44ch; }
+  .sh-ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .sh-fig .frame { aspect-ratio: 4 / 4.4; }
+  .sh-fig img { object-position: 42% 50%; }
+
+  .statement { background: var(--orange); color: var(--ink); padding-block: clamp(4rem, 9vw, 7.5rem); overflow: hidden; }
+  .st-inner { position: relative; display: grid; justify-items: center; text-align: center; gap: 1.6rem; }
+  .st-inner .lead { color: rgba(25, 12, 4, 0.78); max-width: 52ch; }
+  .st-iso { width: 64px; color: var(--ink); }
+
+  .pr-grid { display: grid; grid-template-columns: 0.9fr 1.3fr; gap: 3rem 6rem; }
+  .pr-sticky { position: sticky; top: calc(var(--header-h) + 2rem); display: grid; gap: 1.4rem; }
+  .pr-counter { display: flex; align-items: baseline; gap: 0.6rem; margin-top: 1rem; }
+  .pr-now { font-size: clamp(4rem, 8vw, 7rem); line-height: 0.9; color: var(--orange); font-variant-numeric: tabular-nums; }
+  .pr-bar { height: 2px; background: var(--line); }
+  .pr-bar span { display: block; height: 100%; width: 12.5%; background: var(--orange); transition: width 0.6s var(--ease); }
+  .pr-steps { display: grid; }
+  .pr-step { display: grid; grid-template-columns: 90px 1fr; gap: 1.5rem; padding-block: 2.2rem; border-top: 1px solid var(--line); }
+  .pr-step:last-child { border-bottom: 1px solid var(--line); }
+  .pr-num { font-size: 2.6rem; line-height: 1; color: var(--line); transition: color 0.5s; }
+  .pr-step.is-active .pr-num { color: var(--orange); }
+  .pr-step h3 { margin-bottom: 0.8rem; }
+  .pr-step p { max-width: 58ch; }
+  .treff { margin-top: 1.4rem; padding: 1.3rem 1.4rem; border-left: 3px solid var(--orange); background: var(--bg-2); display: grid; gap: 0.5rem; }
+
+  .valuation { background: var(--orange); color: var(--ink); padding-block: clamp(4.5rem, 9vw, 8rem); scroll-margin-top: var(--header-h); }
+  .val-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 3rem 5rem; align-items: start; }
+  .val-text { display: grid; gap: 1.4rem; }
+  .val-eyebrow { color: var(--ink); }
+  .val-lead { font-size: 1.15rem; max-width: 44ch; }
+  .val-house { width: min(300px, 70%); color: var(--ink); margin-top: 1rem; animation: bob 6s ease-in-out infinite; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .val-form { background: var(--peach); padding: clamp(1.4rem, 3vw, 2.4rem); }
+  .val-form-title { margin-bottom: 1.2rem; }
+  .val-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.2rem; }
+  .val-form .field select { color: var(--ink); }
+
+  .faq-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem 5rem; }
+  .faq-lead { margin-top: 1.4rem; max-width: 40ch; }
+  .faq-list { border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.4rem 0; cursor: pointer; list-style: none; font-size: clamp(1.25rem, 1.8vw, 1.6rem); line-height: 1.2; transition: color 0.25s; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--orange); }
+  .plus { position: relative; width: 34px; height: 34px; flex: none; border: 1px solid var(--line); border-radius: 50%; transition: background-color 0.3s, border-color 0.3s; }
+  .plus::before, .plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); transition: transform 0.35s var(--ease); }
+  .plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+  details[open] .plus { background: var(--orange); border-color: var(--orange); color: var(--ink); }
+  details[open] .plus::after { transform: translate(-50%, -50%) rotate(0deg); }
+  .faq-a { padding: 0 3rem 1.5rem 0; }
+
+  .finn { background: var(--ink); padding-block: clamp(3rem, 6vw, 4.5rem); }
+  .finn-inner { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .finn-inner h2 { max-width: 22ch; margin-top: 0.8rem; }
+  .finn-right { display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap; }
+  .faces { display: flex; }
+  .faces li { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; border: 2px solid var(--ink); margin-left: -12px; background: var(--brown); transition: transform 0.3s var(--ease); }
+  .faces li:first-child { margin-left: 0; }
+  .faces li:hover { transform: translateY(-4px); z-index: 1; }
+  .faces img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+  .faces-more { display: grid; place-items: center; background: var(--orange) !important; color: var(--ink); }
+
+  @media (max-width: 960px) {
+    .sh-grid, .pr-grid, .val-grid, .faq-grid { grid-template-columns: 1fr; }
+    .pr-sticky { position: static; }
+    .pr-counter, .pr-bar, .pr-current { display: none; }
+    .sh-fig .frame { aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 640px) {
+    .pr-step { grid-template-columns: 1fr; gap: 0.6rem; }
+    .val-foot { flex-direction: column; align-items: stretch; }
+    .val-foot .btn { justify-content: center; }
+    .faq-a { padding-right: 0; }
+  }
+</style>
+
+<script>
+  const stepsEls = [...document.querySelectorAll<HTMLElement>('[data-step]')];
+  const now = document.querySelector<HTMLElement>('[data-now]');
+  const bar = document.querySelector<HTMLElement>('[data-bar]');
+  const cur = document.querySelector<HTMLElement>('[data-current]');
+  const setActive = (i: number) => {
+    stepsEls.forEach((el, n) => el.classList.toggle('is-active', n === i));
+    if (now) now.textContent = String(i + 1).padStart(2, '0');
+    if (bar) bar.style.width = `${((i + 1) / stepsEls.length) * 100}%`;
+    if (cur) cur.textContent = stepsEls[i].querySelector('h3')?.textContent ?? '';
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.step)); });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  stepsEls.forEach((el) => io.observe(el));
+  setActive(0);
+</script>

@@ -1,0 +1,8 @@
+---
+interface Props { class?: string; dir?: 'right' | 'left' | 'up-right' | 'down' }
+const { class: cls = '', dir = 'right' } = Astro.props;
+const rot = { right: 0, left: 180, 'up-right': -45, down: 90 }[dir];
+---
+<svg class={cls} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <g transform={`rotate(${rot} 12 12)`}><path d="M12.53 5.47 19.06 12l-6.53 6.53-1.06-1.06L16.94 12l-5.47-5.47 1.06-1.06Z"/><path d="M18 11.25v1.5H2v-1.5h16Z"/></g>
+</svg>

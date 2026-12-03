@@ -1,0 +1,245 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Isotipo from '../components/Isotipo.astro';
+import ListingCard from '../components/ListingCard.astro';
+import listings from '../data/listings.json';
+import staff from '../data/staff.json';
+
+const places = [...new Set(listings.map((l) => l.place))];
+const countBy = (p: string) => listings.filter((l) => l.place === p).length;
+const minPrice = Math.min(...listings.map((l) => l.price));
+const nok = (n: number) => n.toLocaleString('nb-NO').replace(/,/g, ' ');
+const contacts = staff.filter((s) => ['tommy-breen', 'elene-moseby-torre', 'kenneth-sverre'].includes(s.slug));
+---
+<Base title="Kjøp bolig | Aktiv Aurskog" description="Boliger til salgs fra Aktiv Eiendomsmegling Aurskog – i Aurskog, Setskog og omegn." current="kjop">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="crumbs mono" aria-label="Brødsmuler"><a href="/" class="u-line">Aktiv Aurskog</a><span>/</span><span aria-current="page">Kjøp bolig</span></nav>
+      <div class="ph-grid">
+        <h1 class="display h-xl" data-reveal>Boliger<br /><span class="accent">til salgs.</span></h1>
+        <div class="ph-side" data-reveal style="--d:.12s">
+          <p class="lead">Fra leiligheter til eneboliger med god plass – her er boligene våre lokale meglere har til salgs akkurat nå.</p>
+          <dl class="ph-facts">
+            <div><dt class="mono muted">Til salgs</dt><dd class="display">{listings.length}</dd></div>
+            <div><dt class="mono muted">Steder</dt><dd class="display">{places.length}</dd></div>
+            <div><dt class="mono muted">Fra</dt><dd class="display">kr {nok(minPrice)}</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="filters" data-filters>
+    <div class="container filters-inner">
+      <div class="f-group" role="group" aria-label="Sted">
+        <span class="mono muted f-label">Sted</span>
+        <button type="button" class="chip" aria-pressed="true" data-place="all">Alle <span class="count">{listings.length}</span></button>
+        {places.map((p) => <button type="button" class="chip" aria-pressed="false" data-place={p}>{p} <span class="count">{countBy(p)}</span></button>)}
+      </div>
+      <div class="f-group" role="group" aria-label="Soverom">
+        <span class="mono muted f-label">Soverom</span>
+        {[0, 2, 3, 4].map((n) => <button type="button" class="chip" aria-pressed={n === 0 ? 'true' : 'false'} data-bed={n}>{n === 0 ? 'Alle' : `${n}+`}</button>)}
+      </div>
+      <label class="sort">
+        <span class="mono muted">Sorter</span>
+        <select data-sort>
+          <option value="default">Anbefalt</option>
+          <option value="price-asc">Pris: lav – høy</option>
+          <option value="price-desc">Pris: høy – lav</option>
+          <option value="bra-desc">Størrelse: størst først</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <section class="results">
+    <div class="container">
+      <p class="results-count mono" aria-live="polite" data-count>Viser {listings.length} av {listings.length} boliger</p>
+      <div class="grid" data-grid>
+        {listings.map((l, i) => <div class="cell" data-i={i} data-reveal style={`--d:${(i % 3) * 0.08}s`}><ListingCard l={l} eager={i < 3} /></div>)}
+        <a href="#nyhetsbrev" class="cell cell-cta" data-i="999" data-reveal>
+          <Isotipo class="cta-iso" />
+          <span class="mono">Ikke funnet drømmeboligen ennå?</span>
+          <span class="display h-md">Bli først ute når nye boliger kommer for salg.</span>
+          <span class="cta-go">Meld deg på nyhetsbrevet <Arrow /></span>
+        </a>
+      </div>
+      <div class="empty" data-empty hidden>
+        <Isotipo class="empty-iso" />
+        <h2 class="display h-md">Ingen boliger matcher filteret.</h2>
+        <p class="muted">Prøv et annet sted eller færre soverom – eller ta kontakt, så hjelper vi deg å finne riktig bolig.</p>
+        <button type="button" class="btn btn--ghost" data-reset>Nullstill filter</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section finance">
+    <div class="container fin-grid">
+      <div data-reveal>
+        <p class="eyebrow">Finansiering</p>
+        <h2 class="display h-lg">Klar til å legge inn bud?</h2>
+        <p class="lead fin-lead">Ta kontakt for å få råd og tilbud om finansiering av boligkjøpet med en av våre samarbeidsbanker.</p>
+      </div>
+      <div class="fin-cards">
+        <a href="https://www.aurskog-sparebank.no/lane/boliglan" target="_blank" rel="noopener" class="fin-card" data-reveal>
+          <span class="mono">Samarbeidsbank 01</span>
+          <span class="display h-md">Aurskog Sparebank</span>
+          <span class="fin-go">Boliglån <Arrow dir="up-right" /></span>
+        </a>
+        <a href="https://www.hsbank.no/lane/boliglan" target="_blank" rel="noopener" class="fin-card" data-reveal style="--d:.1s">
+          <span class="mono">Samarbeidsbank 02</span>
+          <span class="display h-md">Høland &amp; Setskog Sparebank</span>
+          <span class="fin-go">Boliglån <Arrow dir="up-right" /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ask">
+    <Isotipo class="ask-iso" />
+    <div class="container ask-grid">
+      <div data-reveal>
+        <p class="eyebrow">Spørsmål om en bolig?</p>
+        <h2 class="display h-lg">Vi tar gjerne en hyggelig boligprat.</h2>
+        <div class="ask-ctas">
+          <a href="tel:63854010" class="btn">Ring 63 85 40 10 <Arrow /></a>
+          <a href="/#kontakt" class="btn btn--ghost">Bli kontaktet</a>
+        </div>
+      </div>
+      <ul class="ask-people" data-reveal style="--d:.1s">
+        {contacts.map((p) => (
+          <li>
+            <img src={`/img/staff/${p.slug}.webp`} alt="" width="640" height="960" loading="lazy" />
+            <div>
+              <p class="ask-name">{p.name}</p>
+              <p class="muted ask-role">{p.role}</p>
+              <a href={`tel:${p.tel}`} class="mono accent u-line">{p.phone}</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-hero { background: var(--ink); padding-top: calc(var(--header-h) + clamp(1.5rem, 3vw, 2.5rem)); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .crumbs { display: flex; gap: 0.7rem; color: var(--muted); padding-bottom: 0.9rem; border-bottom: 1px solid var(--line); }
+  .crumbs [aria-current] { color: var(--orange); }
+  .ph-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem 4rem; align-items: end; padding-top: clamp(2.5rem, 6vw, 5rem); }
+  .ph-side { display: grid; gap: 2rem; }
+  .ph-facts { display: grid; grid-template-columns: auto auto 1fr; gap: 0; margin: 0; border-top: 1px solid var(--line); }
+  .ph-facts div { padding: 1rem 1.4rem 0 0; }
+  .ph-facts div + div { padding-left: 1.4rem; border-left: 1px solid var(--line); }
+  .ph-facts dd { margin: 0.3rem 0 0; font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: 1; color: var(--orange); white-space: nowrap; }
+
+  .filters { position: sticky; top: 0; z-index: 30; background: rgba(50, 20, 10, 0.96); backdrop-filter: blur(10px); border-block: 1px solid var(--line); transition: top 0.45s var(--ease); }
+  :global(.site-header:not(.is-hidden) ~ main) .filters { top: var(--header-h); }
+  .filters-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 2rem; padding-block: 0.9rem; }
+  .f-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .f-label { margin-right: 0.4rem; }
+  .sort { margin-left: auto; display: flex; align-items: center; gap: 0.7rem; }
+  .sort select { appearance: none; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ff5f0f' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.8rem center; border: 1px solid var(--line); border-radius: 999px; padding: 0.55rem 2.2rem 0.55rem 1rem; cursor: pointer; font-size: 0.92rem; }
+  .sort select:hover, .sort select:focus { border-color: var(--orange); outline: none; }
+  .sort option { color: var(--ink); }
+
+  .results { padding-block: 2rem clamp(4rem, 8vw, 7rem); }
+  .results-count { color: var(--muted); margin-bottom: 1.6rem; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6rem 1.4rem; }
+  .cell[hidden] { display: none; }
+  .cell-cta { position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; gap: 1rem; padding: 1.8rem; background: var(--orange); color: var(--ink); min-height: 360px; transition: transform 0.5s var(--ease); }
+  .cell-cta:hover { transform: translateY(-5px); }
+  .cta-iso { position: absolute; top: -8%; right: -12%; width: 75%; opacity: 0.16; z-index: -1; transition: transform 0.7s var(--ease); }
+  .cell-cta:hover .cta-iso { transform: rotate(-8deg); }
+  .cta-go { display: inline-flex; align-items: center; gap: 0.6rem; padding-top: 1rem; border-top: 1px solid var(--ink); }
+  .cta-go :global(svg) { width: 18px; transition: transform 0.35s var(--ease); }
+  .cell-cta:hover .cta-go :global(svg) { transform: translateX(6px); }
+  .empty { display: grid; justify-items: center; text-align: center; gap: 1rem; padding: 4rem 1rem; border: 1px dashed var(--line); }
+  .empty[hidden] { display: none; }
+  .empty-iso { width: 72px; color: var(--orange); }
+
+  .finance { background: var(--ink); }
+  .fin-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2.5rem 5rem; align-items: end; }
+  .fin-lead { margin-top: 1.4rem; max-width: 40ch; }
+  .fin-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .fin-card { display: grid; gap: 1.2rem; align-content: space-between; min-height: 250px; padding: 1.6rem; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); transition: background-color 0.35s, color 0.35s, transform 0.5s var(--ease); }
+  .fin-card .mono { color: var(--orange); transition: color 0.35s; }
+  .fin-go { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; }
+  .fin-go :global(svg) { width: 16px; transition: transform 0.35s var(--ease); }
+  .fin-card:hover { background: var(--orange); color: var(--ink); transform: translateY(-4px); }
+  .fin-card:hover .mono { color: var(--ink); }
+  .fin-card:hover .fin-go :global(svg) { transform: translate(3px, -3px); }
+
+  .ask { position: relative; overflow: hidden; background: var(--bg-2); }
+  .ask-iso { position: absolute; right: -5%; top: -15%; width: min(40vw, 560px); color: var(--bg); pointer-events: none; }
+  .ask-grid { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem 5rem; align-items: center; }
+  .ask-ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 2rem; }
+  .ask-people { display: grid; gap: 0.8rem; }
+  .ask-people li { display: grid; grid-template-columns: 76px 1fr; gap: 1.1rem; align-items: center; padding: 0.8rem; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+  .ask-people img { width: 76px; height: 92px; object-fit: cover; object-position: 50% 20%; }
+  .ask-name { font-family: var(--f-display); font-size: 1.4rem; line-height: 1.1; }
+  .ask-role { font-size: 0.88rem; margin: 0.15rem 0 0.35rem; }
+
+  @media (max-width: 1000px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .ph-grid, .fin-grid, .ask-grid { grid-template-columns: 1fr; }
+    .sort { margin-left: 0; }
+  }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .fin-cards { grid-template-columns: 1fr; }
+    .filters-inner { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .filters-inner::-webkit-scrollbar { display: none; }
+    .f-group { flex-wrap: nowrap; flex: none; }
+    .sort { flex: none; }
+    .ph-facts { grid-template-columns: 1fr 1fr 1.6fr; }
+  }
+</style>
+
+<script>
+  const grid = document.querySelector<HTMLElement>('[data-grid]')!;
+  const cells = [...grid.querySelectorAll<HTMLElement>('.cell:not(.cell-cta)')];
+  const cta = grid.querySelector<HTMLElement>('.cell-cta')!;
+  const countEl = document.querySelector<HTMLElement>('[data-count]')!;
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  const placeBtns = document.querySelectorAll<HTMLButtonElement>('[data-place]');
+  const bedBtns = document.querySelectorAll<HTMLButtonElement>('[data-bed]');
+  const sortSel = document.querySelector<HTMLSelectElement>('[data-sort]')!;
+  const state = { place: 'all', bed: 0, sort: 'default' };
+
+  const data = (c: HTMLElement) => c.querySelector<HTMLElement>('.lcard')!.dataset;
+
+  function render() {
+    let shown = 0;
+    cells.forEach((c) => {
+      const d = data(c);
+      const ok = (state.place === 'all' || d.place === state.place) && Number(d.bed) >= state.bed;
+      c.hidden = !ok;
+      if (ok) { shown++; c.classList.add('in'); }
+    });
+    const sorted = [...cells].sort((a, b) => {
+      const A = data(a), B = data(b);
+      if (state.sort === 'price-asc') return Number(A.price) - Number(B.price);
+      if (state.sort === 'price-desc') return Number(B.price) - Number(A.price);
+      if (state.sort === 'bra-desc') return Number(B.bra) - Number(A.bra);
+      return Number(a.dataset.i) - Number(b.dataset.i);
+    });
+    sorted.forEach((c) => grid.appendChild(c));
+    grid.appendChild(cta);
+    countEl.textContent = `Viser ${shown} av ${cells.length} boliger`;
+    empty.hidden = shown > 0;
+  }
+
+  const bind = (btns: NodeListOf<HTMLButtonElement>, key: 'place' | 'bed') => btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    (state as any)[key] = key === 'bed' ? Number(b.dataset.bed) : b.dataset.place;
+    render();
+  }));
+  bind(placeBtns, 'place');
+  bind(bedBtns, 'bed');
+  sortSel.addEventListener('change', () => { state.sort = sortSel.value; render(); });
+  document.querySelector('[data-reset]')?.addEventListener('click', () => {
+    placeBtns[0].click(); bedBtns[0].click();
+  });
+</script>

@@ -1,0 +1,46 @@
+---
+import Arrow from './Arrow.astro';
+interface Props {
+  l: { address: string; place: string; price: number; bra: number; bedrooms: number; img: string; href: string };
+  index?: number;
+  eager?: boolean;
+}
+const { l, index, eager = false } = Astro.props;
+const nok = (n: number) => 'kr ' + n.toLocaleString('nb-NO').replace(/,/g, ' ');
+---
+<article class="lcard" data-place={l.place} data-price={l.price} data-bra={l.bra} data-bed={l.bedrooms}>
+  <a href={l.href} target="_blank" rel="noopener" class="lcard-link" aria-label={`${l.address}, ${l.place} – ${nok(l.price)}. Åpnes i ny fane`}>
+    <div class="lcard-media">
+      <img src={l.img} alt={`${l.address}, ${l.place}`} width="1200" height="800" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    </div>
+    <div class="lcard-body">
+      <div class="lcard-top mono">
+        <span>{typeof index === 'number' ? String(index + 1).padStart(2, '0') + ' — ' : ''}{l.place}</span>
+        <span class="lcard-go"><Arrow dir="up-right" /></span>
+      </div>
+      <h3 class="lcard-title">{l.address}</h3>
+      <p class="lcard-price">{nok(l.price)}</p>
+      <ul class="lcard-facts mono">
+        <li>BRA-i {l.bra} m²</li>
+        <li>{l.bedrooms} soverom</li>
+      </ul>
+    </div>
+  </a>
+</article>
+
+<style>
+  .lcard-link { display: flex; flex-direction: column; height: 100%; }
+  .lcard-media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--brown); }
+  .lcard-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
+  .lcard-link:hover .lcard-media img { transform: scale(1.05); }
+  .lcard-body { padding-top: 1.1rem; display: grid; gap: 0.35rem; border-bottom: 1px solid var(--line); padding-bottom: 1.1rem; transition: border-color 0.3s; }
+  .lcard-link:hover .lcard-body { border-color: var(--orange); }
+  .lcard-top { display: flex; justify-content: space-between; align-items: center; color: var(--orange); }
+  .lcard-go { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--cream); transition: background-color 0.3s, border-color 0.3s, color 0.3s; }
+  .lcard-go :global(svg) { width: 15px; height: 15px; }
+  .lcard-link:hover .lcard-go { background: var(--orange); border-color: var(--orange); color: var(--ink); }
+  .lcard-title { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.45rem, 2vw, 1.85rem); line-height: 1.08; margin-top: 0.2rem; }
+  .lcard-price { font-size: 1.05rem; }
+  .lcard-facts { display: flex; gap: 1rem; color: var(--muted); }
+  .lcard-facts li + li::before { content: '•'; margin-right: 1rem; color: var(--orange); }
+</style>

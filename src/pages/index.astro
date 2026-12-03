@@ -1,0 +1,496 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Isotipo from '../components/Isotipo.astro';
+import House from '../components/House.astro';
+import ListingCard from '../components/ListingCard.astro';
+import staff from '../data/staff.json';
+import listings from '../data/listings.json';
+
+const places = ['Aurskog', 'Bjørkelangen', 'Løken', 'Setskog', 'Hemnes', 'Rømskog', 'Momoen', 'Fosser', 'Lierfoss'];
+const steps = ['Befaring', 'Tilrettelegging', 'Markedsføring', 'Visning', 'Budrunde', 'Kontrakt', 'Overtakelse', 'Oppgjør'];
+const meglere = staff.filter((s) => s.group === 'megler').length;
+---
+<Base title="Aktiv Aurskog | Aktiv Eiendomsmegling">
+  <!-- ───────── HERO ───────── -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-folio mono" data-reveal>
+        <span>Aktiv Eiendomsmegling — Aurskog</span>
+        <span class="hide-sm">Aurskog-Høland</span>
+        <span>Meglet siden 1999</span>
+      </div>
+
+      <div class="hero-grid">
+        <h1 class="display h-xl hero-title" data-reveal>
+          Din boligdrøm<br /> er vår <em>hverdag.</em>
+        </h1>
+        <div class="hero-side" data-reveal style="--d:.15s">
+          <img src="/img/emblem-aurskog.svg" alt="Aktiv Aurskog" class="hero-emblem" width="150" height="153" />
+          <p class="lead">
+            Vi har meglet siden 1999 og kjenner de fleste kriker og kroker i vår langstrakte kommune.
+            Vi vet hvem som er i markedet og hva de ser etter.
+          </p>
+          <div class="hero-ctas">
+            <a href="/selg-bolig#verdivurdering" class="btn">Få verdivurdering <Arrow /></a>
+            <a href="/kjop-bolig" class="btn btn--ghost">Boliger til salgs</a>
+          </div>
+        </div>
+      </div>
+
+      <figure class="figure hero-fig" data-reveal style="--d:.25s">
+        <div class="frame"><img src="/img/team-aurskog.webp" alt="Meglerne og de ansatte i Aktiv Aurskog" width="2000" height="1333" fetchpriority="high" /></div>
+        <figcaption class="mono"><span>Fig. 01 — Meglere &amp; ansatte, Aktiv Aurskog</span><span>Kunnskap skal deles — kom innom for en hyggelig boligprat</span></figcaption>
+      </figure>
+
+      <div class="quick" data-reveal>
+        <a href="tel:63854010" class="quick-item">
+          <span class="mono accent">Ring oss</span>
+          <span class="quick-val">63 85 40 10</span>
+          <Arrow class="quick-arrow" />
+        </a>
+        <div class="quick-item">
+          <span class="mono accent">Besøk oss</span>
+          <span class="quick-val">Aurskog senter</span>
+          <span class="muted">Aurskog</span>
+        </div>
+        <div class="quick-item">
+          <span class="mono accent">Avdeling</span>
+          <span class="quick-val small">Bankenes Boligmegler AS</span>
+          <span class="muted">Org. nr. 981 129 792</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── LOOP: places ───────── -->
+  <div class="marquee" aria-label="Vi megler i hele Aurskog-Høland">
+    <div class="marquee-track" aria-hidden="true">
+      {[0, 1].map(() => (
+        <div class="marquee-group">
+          {places.map((p) => <><span>{p}</span><Isotipo class="marquee-mark" /></>)}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- ───────── ENTRY POINTS ───────── -->
+  <section class="section entries">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">Hva kan vi hjelpe deg med?</p>
+          <h2 class="display h-lg">Tre veier inn til<br />ditt neste hjem.</h2>
+        </div>
+        <p class="muted head-note">Skal du kjøpe eller selge bolig, kan du alltid kontakte våre lokale meglere for råd og veiledning.</p>
+      </div>
+
+      <div class="entry-grid">
+        <a href="/kjop-bolig" class="entry entry--dark" data-reveal>
+          <span class="entry-num mono">01</span>
+          <div class="entry-thumbs" aria-hidden="true">
+            {listings.slice(2, 5).map((l) => <img src={l.img} alt="" width="1200" height="800" loading="lazy" />)}
+          </div>
+          <div class="entry-body">
+            <h3 class="display h-md">Kjøpe bolig</h3>
+            <p>{listings.length} boliger til salgs i og rundt Aurskog akkurat nå.</p>
+          </div>
+          <span class="entry-cta">Se boliger til salgs <Arrow /></span>
+        </a>
+        <a href="/selg-bolig" class="entry entry--orange" data-reveal style="--d:.1s">
+          <span class="entry-num mono">02</span>
+          <House class="entry-house" />
+          <div class="entry-body">
+            <h3 class="display h-md">Selge bolig</h3>
+            <p>Lokalkjente meglere som gjør salget trygt og effektivt.</p>
+          </div>
+          <span class="entry-cta">Slik selger vi <Arrow /></span>
+        </a>
+        <a href="/selg-bolig#verdivurdering" class="entry entry--peach" data-reveal style="--d:.2s">
+          <span class="entry-num mono">03</span>
+          <Isotipo class="entry-iso" />
+          <div class="entry-body">
+            <h3 class="display h-md">Verdivurdering</h3>
+            <p>Hva er boligen din verdt i dagens marked? Uforpliktende.</p>
+          </div>
+          <span class="entry-cta">Få verdivurdering <Arrow /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── LISTINGS ───────── -->
+  <section class="section listings" id="boliger">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">Boliger til salgs</p>
+          <h2 class="display h-lg">Nye hjem i<br />nabolaget.</h2>
+        </div>
+        <div class="slider-ctrl">
+          <a href="/kjop-bolig" class="link-arrow">Se alle {listings.length} boliger <Arrow /></a>
+          <div class="slider-btns">
+            <button type="button" class="round-btn" data-slide="-1" aria-label="Forrige boliger"><Arrow dir="left" /></button>
+            <button type="button" class="round-btn" data-slide="1" aria-label="Neste boliger"><Arrow /></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slider" data-slider tabindex="0" aria-label="Boliger til salgs">
+      <div class="slider-track">
+        {listings.map((l, i) => <div class="slide"><ListingCard l={l} index={i} /></div>)}
+        <a href="/kjop-bolig" class="slide slide-all">
+          <Isotipo class="slide-all-iso" />
+          <span class="display h-sm">Se alle boliger til salgs</span>
+          <span class="round-btn"><Arrow /></span>
+        </a>
+      </div>
+    </div>
+    <div class="container"><div class="slider-progress" aria-hidden="true"><span data-progress></span></div></div>
+  </section>
+
+  <!-- ───────── ABOUT / OFFICE ───────── -->
+  <section class="section about">
+    <div class="container">
+      <div class="about-grid">
+        <div data-reveal>
+          <p class="eyebrow">Om kontoret</p>
+          <h2 class="display h-lg about-quote">Vi gir råd for din situasjon. <span class="accent">For markedet akkurat nå.</span></h2>
+        </div>
+        <div class="about-text" data-reveal style="--d:.1s">
+          <p class="lead about-lead">I Aktiv skaper vi verdi gjennom godt håndverk, og gode relasjoner. Vi kjenner allerede markedet godt, nå vil vi bli kjent med deg!</p>
+          <p class="muted">Ingen salg er like, og det er bare din situasjon som betyr noe nå. Vi vil gi deg personlige råd, som hjelper deg å ta gode valg i riktig øyeblikk. Takk for at du slapp oss inn i hjemmet ditt. Vi håper du tar et aktivt valg om veien videre.</p>
+          <div class="banks">
+            <p class="mono accent">Trenger du finansiering?</p>
+            <p class="muted">Ta kontakt for råd og tilbud om finansiering av boligkjøpet med en av våre samarbeidsbanker:</p>
+            <div class="bank-links">
+              <a href="https://www.aurskog-sparebank.no/lane/boliglan" target="_blank" rel="noopener" class="bank">Aurskog Sparebank <Arrow dir="up-right" /></a>
+              <a href="https://www.hsbank.no/lane/boliglan" target="_blank" rel="noopener" class="bank">Høland &amp; Setskog Sparebank <Arrow dir="up-right" /></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats" data-reveal>
+        <div class="stat"><span class="display stat-num">1999</span><span class="mono muted">Meglet siden</span></div>
+        <div class="stat"><span class="display stat-num">{staff.length}</span><span class="mono muted">Meglere &amp; ansatte</span></div>
+        <div class="stat"><span class="display stat-num">{meglere}</span><span class="mono muted">Eiendomsmeglere</span></div>
+        <div class="stat"><span class="display stat-num">2</span><span class="mono muted">Lokale samarbeidsbanker</span></div>
+      </div>
+
+      <figure class="figure about-fig" data-reveal>
+        <div class="frame"><img src="/img/aurskog-aerial.webp" alt="Aurskog sett fra luften" width="2000" height="1334" loading="lazy" /></div>
+        <figcaption class="mono"><span>Fig. 02 — Aurskog</span><span>Vi kjenner de fleste kriker og kroker i kommunen</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ───────── TEAM ───────── -->
+  <section class="section team" id="meglere">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">Våre meglere &amp; ansatte</p>
+          <h2 class="display h-lg">Folkene bak<br />boligpraten.</h2>
+        </div>
+        <div class="team-filter" role="group" aria-label="Filtrer ansatte">
+          <button type="button" class="chip" aria-pressed="true" data-filter="all">Alle <span class="count">{staff.length}</span></button>
+          <button type="button" class="chip" aria-pressed="false" data-filter="megler">Meglere <span class="count">{meglere}</span></button>
+          <button type="button" class="chip" aria-pressed="false" data-filter="team">Fag &amp; støtte <span class="count">{staff.length - meglere}</span></button>
+        </div>
+      </div>
+
+      <ul class="team-grid">
+        {staff.map((p, i) => (
+          <li class:list={['person', { 'is-lead': i === 0 }]} data-group={p.group} data-reveal style={`--d:${(i % 4) * 0.06}s`}>
+            <div class="person-media">
+              <img src={`/img/staff/${p.slug}.webp`} alt={p.name} width="640" height="960" loading="lazy" decoding="async" />
+            </div>
+            <h3 class="person-name">{p.name}</h3>
+            <p class="person-role">{p.role}</p>
+            <div class="person-actions">
+              <a href={`tel:${p.tel}`} class="p-btn mono" aria-label={`Ring ${p.name}`}>{p.phone}</a>
+              <a href={`mailto:${p.email}`} class="p-btn mono" aria-label={`Send e-post til ${p.name}`}>Send e-post</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ───────── PROCESS ───────── -->
+  <section class="section process">
+    <div class="container process-grid">
+      <figure class="figure process-fig" data-reveal>
+        <div class="frame"><img src="/img/handshake.webp" alt="Megler fra Aktiv hilser på en kunde i døren" width="1800" height="1200" loading="lazy" /></div>
+        <figcaption class="mono"><span>Fig. 03 — Prosess og metode</span></figcaption>
+      </figure>
+      <div class="process-text" data-reveal style="--d:.1s">
+        <p class="eyebrow">Prosess og metode</p>
+        <h2 class="display h-lg">Vi er der det skjer – i øyeblikket det avgjøres</h2>
+        <ol class="steps">
+          {steps.map((s, i) => <li><span class="mono accent">{String(i + 1).padStart(2, '0')}</span><span>{s}</span></li>)}
+        </ol>
+        <a href="/selg-bolig" class="btn">Selg med oss <Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── CONTACT ───────── -->
+  <section class="section contact" id="kontakt">
+    <Isotipo class="contact-iso" />
+    <div class="container contact-grid">
+      <div data-reveal>
+        <p class="eyebrow">Kontakt</p>
+        <h2 class="display h-lg">Bli kontaktet<br />av en megler</h2>
+        <p class="lead contact-lead">Skal du kjøpe eller selge bolig, kan du alltid kontakte våre lokale meglere for råd og veiledning.</p>
+        <div class="contact-direct">
+          <a href="tel:63854010"><span class="mono accent">Telefon</span><span class="display h-sm">63 85 40 10</span></a>
+          <div><span class="mono accent">Adresse</span><span class="display h-sm">Aurskog senter</span></div>
+        </div>
+      </div>
+
+      <form class="contact-form" data-fake-form novalidate data-reveal style="--d:.1s">
+        <div class="form-body">
+          <fieldset class="topic">
+            <legend class="mono">Jeg ønsker å</legend>
+            <label><input type="radio" name="tema" value="selge" checked /><span>Selge</span></label>
+            <label><input type="radio" name="tema" value="kjope" /><span>Kjøpe</span></label>
+            <label><input type="radio" name="tema" value="verdivurdering" /><span>Verdivurdering</span></label>
+            <label><input type="radio" name="tema" value="annet" /><span>Annet</span></label>
+          </fieldset>
+          <div class="form-grid">
+            <label class="field"><input name="fornavn" required placeholder=" " autocomplete="given-name" /><span>Fornavn*</span></label>
+            <label class="field"><input name="etternavn" required placeholder=" " autocomplete="family-name" /><span>Etternavn*</span></label>
+            <label class="field"><input name="epost" type="email" required placeholder=" " autocomplete="email" /><span>E-post*</span></label>
+            <label class="field"><input name="telefon" type="tel" required placeholder=" " autocomplete="tel" /><span>Telefon*</span></label>
+            <label class="field"><input name="adresse" placeholder=" " autocomplete="street-address" /><span>Adresse</span></label>
+            <label class="field"><input name="postnummer" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder=" " autocomplete="postal-code" /><span>Postnummer*</span></label>
+          </div>
+          <div class="form-foot">
+            <p class="form-note">Vi tar kontakt innen én virkedag.</p>
+            <button class="btn" type="submit">Send <Arrow /></button>
+          </div>
+        </div>
+        <p class="form-success" role="status" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5 9-10"/></svg> Takk! En av våre meglere tar kontakt med deg snart.</p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* HERO */
+  .hero { padding-top: calc(var(--header-h) + clamp(1.2rem, 3vw, 2.5rem)); background: var(--ink); }
+  .hero-folio { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .hero-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 2rem 4rem; align-items: end; padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem); }
+  .hero-title em { font-style: normal; color: var(--orange); }
+  .hero-side { display: grid; gap: 1.6rem; }
+  .hero-emblem { width: clamp(96px, 9vw, 140px); }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .hero-fig .frame { aspect-ratio: 16 / 8.2; }
+  .hero-fig img { object-position: 50% 42%; }
+  .quick { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); margin-top: clamp(2rem, 4vw, 3rem); }
+  .quick-item { position: relative; display: grid; gap: 0.25rem; padding: 1.4rem 1.4rem 1.6rem 0; }
+  .quick-item + .quick-item { padding-left: 1.4rem; border-left: 1px solid var(--line); }
+  .quick-val { font-family: var(--f-display); font-size: clamp(1.6rem, 2.4vw, 2.2rem); line-height: 1.1; }
+  .quick-val.small { font-size: clamp(1.3rem, 1.8vw, 1.6rem); }
+  .quick-arrow { position: absolute; right: 1.4rem; top: 1.5rem; width: 22px; color: var(--orange); transition: transform 0.35s var(--ease); }
+  a.quick-item:hover .quick-arrow { transform: translateX(6px); }
+  a.quick-item:hover .quick-val { color: var(--orange); }
+  .quick-val { transition: color 0.25s; }
+
+  /* MARQUEE (loop) */
+  .marquee { overflow: hidden; background: var(--orange); color: var(--ink); padding-block: 1.05rem; }
+  .marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee-group { display: flex; align-items: center; gap: 2.2rem; padding-right: 2.2rem; }
+  .marquee-group span { font-family: var(--f-wide); font-size: clamp(1.1rem, 2vw, 1.6rem); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+  .marquee-mark { width: 30px; flex: none; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ENTRIES */
+  .head-note { max-width: 34ch; }
+  .entry-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .entry { position: relative; display: flex; flex-direction: column; min-height: 460px; padding: clamp(1.4rem, 2.4vw, 2rem); overflow: hidden; isolation: isolate; transition: transform 0.5s var(--ease); }
+  .entry:hover { transform: translateY(-6px); }
+  .entry-num { margin-bottom: auto; }
+  .entry-thumbs { position: absolute; top: clamp(1.4rem, 2.4vw, 2rem); right: clamp(1.4rem, 2.4vw, 2rem); display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 64%; }
+  .entry-thumbs img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 0.6s var(--ease); }
+  .entry-thumbs img:nth-child(2) { transform: translateY(18px); }
+  .entry--dark:hover .entry-thumbs img:nth-child(1) { transform: translateY(-6px); }
+  .entry--dark:hover .entry-thumbs img:nth-child(2) { transform: translateY(10px); }
+  .entry--dark:hover .entry-thumbs img:nth-child(3) { transform: translateY(-4px); }
+  .entry-body { display: grid; gap: 0.8rem; margin-top: 2rem; }
+  .entry-body p { max-width: 30ch; }
+  .entry-cta { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid currentColor; font-size: 0.98rem; }
+  .entry-cta :global(svg) { width: 18px; transition: transform 0.35s var(--ease); }
+  .entry:hover .entry-cta :global(svg) { transform: translateX(6px); }
+  .entry--dark { background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .entry--dark .entry-body p { color: var(--muted); }
+  .entry--dark .entry-cta { border-color: var(--line); color: var(--orange); }
+  .entry--dark::after { content: ''; position: absolute; inset: auto 0 0 0; height: 4px; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease); }
+  .entry--dark:hover::after { transform: scaleX(1); }
+  .entry--orange { background: var(--orange); color: var(--ink); }
+  .entry-house { position: absolute; right: -6%; top: 6%; width: 62%; z-index: -1; opacity: 0.95; transition: transform 0.7s var(--ease); }
+  .entry--orange:hover .entry-house { transform: translateY(-8px) rotate(-2deg); }
+  .entry--peach { background: var(--peach); color: var(--ink); }
+  .entry-iso { position: absolute; right: -8%; top: 8%; width: 70%; color: var(--orange); opacity: 0.18; z-index: -1; transition: transform 0.8s var(--ease), opacity 0.5s; }
+  .entry--peach:hover .entry-iso { transform: rotate(-8deg) scale(1.04); opacity: 0.3; }
+
+  /* LISTINGS */
+  .listings { background: var(--ink); }
+  .slider-ctrl { display: flex; align-items: center; gap: 1.5rem; }
+  .slider-btns { display: flex; gap: 0.5rem; }
+  .round-btn { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--cream); cursor: pointer; transition: background-color 0.3s, border-color 0.3s, color 0.3s, opacity 0.3s; }
+  .round-btn :global(svg) { width: 18px; }
+  .round-btn:hover { background: var(--orange); border-color: var(--orange); color: var(--ink); }
+  .round-btn:disabled { opacity: 0.3; pointer-events: none; }
+  .slider { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); scroll-padding-inline: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); }
+  .slider::-webkit-scrollbar { display: none; }
+  .slider-track { display: flex; gap: 1.2rem; width: max-content; }
+  .slide { width: clamp(280px, 27vw, 400px); scroll-snap-align: start; }
+  .slide-all { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 1.8rem; background: var(--orange); color: var(--ink); aspect-ratio: 4 / 3; align-self: flex-start; position: relative; overflow: hidden; }
+  .slide-all-iso { position: absolute; right: -10%; bottom: -14%; width: 70%; opacity: 0.18; transition: transform 0.6s var(--ease); }
+  .slide-all:hover .slide-all-iso { transform: rotate(-8deg); }
+  .slide-all .round-btn { border-color: var(--ink); color: var(--ink); }
+  .slide-all:hover .round-btn { background: var(--ink); color: var(--orange); }
+  .slider-progress { height: 2px; background: var(--line); margin-top: 2.2rem; }
+  .slider-progress span { display: block; height: 100%; width: 20%; background: var(--orange); transition: width 0.2s linear; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem 5rem; }
+  .about-quote { margin-top: 1rem; }
+  .about-text { display: grid; gap: 1.2rem; align-content: start; padding-top: 2.2rem; }
+  .about-lead { color: var(--cream); }
+  .banks { margin-top: 1rem; padding: 1.4rem; border: 1px solid var(--line); display: grid; gap: 0.7rem; }
+  .bank-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .bank { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.9rem; border-radius: 999px; border: 1px solid var(--orange); font-size: 0.95rem; transition: background-color 0.25s, color 0.25s; }
+  .bank :global(svg) { width: 15px; }
+  .bank:hover { background: var(--orange); color: var(--ink); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-block: clamp(3rem, 6vw, 5rem) clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--line); }
+  .stat { display: grid; gap: 0.4rem; padding: 1.6rem 1rem 0 0; }
+  .stat + .stat { padding-left: 1.4rem; border-left: 1px solid var(--line); }
+  .stat-num { font-size: clamp(2.8rem, 5vw, 4.6rem); color: var(--orange); line-height: 1; }
+  .about-fig .frame { aspect-ratio: 21 / 9; }
+
+  /* TEAM */
+  .team { background: var(--ink); }
+  .team-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.6rem 1.2rem; }
+  .person[hidden] { display: none; }
+  .person { display: flex; flex-direction: column; }
+  .person.is-lead { grid-column: span 2; grid-row: span 2; }
+  .person.is-lead .person-media { flex: 1; aspect-ratio: auto; min-height: 420px; }
+  .person.is-lead .person-name { font-size: clamp(1.9rem, 2.6vw, 2.5rem); }
+  .person.is-lead .person-role { min-height: 0; font-size: 1rem; }
+  .person-media { aspect-ratio: 4 / 5; overflow: hidden; background: var(--brown); margin-bottom: 1rem; }
+  .person-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: saturate(0.92); transition: transform 1s var(--ease), filter 0.6s; }
+  .person:hover .person-media img { transform: scale(1.04); filter: saturate(1.05); }
+  .person-name { font-family: var(--f-display); font-weight: 400; font-size: 1.55rem; line-height: 1.1; }
+  .person-role { font-size: 0.92rem; color: var(--muted); margin-top: 0.25rem; min-height: 2.8em; }
+  .person-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; }
+  .p-btn { padding: 0.45rem 0.7rem; border: 1px solid var(--orange); border-radius: 6px; color: var(--orange); font-size: 0.7rem; transition: background-color 0.25s, color 0.25s; }
+  .p-btn:hover { background: var(--orange); color: var(--ink); }
+
+  /* PROCESS */
+  .process-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 5rem; align-items: center; }
+  .process-fig .frame { aspect-ratio: 4 / 5; }
+  .process-fig img { object-position: 40% 50%; }
+  .process-text { display: grid; gap: 1.6rem; justify-items: start; }
+  .steps { display: grid; grid-template-columns: 1fr 1fr; width: 100%; border-top: 1px solid var(--line); }
+  .steps li { display: flex; gap: 1rem; align-items: baseline; padding: 0.95rem 0; border-bottom: 1px solid var(--line); font-size: 1.1rem; }
+  .steps li:nth-child(odd) { padding-right: 1rem; }
+  .steps li:nth-child(even) { padding-left: 1rem; border-left: 1px solid var(--line); }
+
+  /* CONTACT */
+  .contact { position: relative; overflow: hidden; background: var(--bg-2); }
+  .contact-iso { position: absolute; left: -6%; bottom: -18%; width: min(46vw, 680px); color: var(--bg); pointer-events: none; }
+  .contact-grid { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem 5rem; }
+  .contact-lead { margin-top: 1.4rem; max-width: 38ch; }
+  .contact-direct { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1.4rem; }
+  .contact-direct > * { display: grid; gap: 0.3rem; }
+  .contact-direct a:hover .h-sm { color: var(--orange); }
+  .contact-form { background: var(--bg); padding: clamp(1.4rem, 3vw, 2.4rem); box-shadow: inset 0 0 0 1px var(--line); align-self: start; }
+  .topic { border: 0; padding: 0; margin: 0 0 1.4rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .topic legend { color: var(--muted); margin-bottom: 0.7rem; padding: 0; }
+  .topic label { cursor: pointer; }
+  .topic input { position: absolute; opacity: 0; pointer-events: none; }
+  .topic span { display: inline-block; padding: 0.6rem 1rem; border-radius: 999px; border: 1px solid var(--line); font-size: 0.95rem; transition: all 0.25s; }
+  .topic label:hover span { border-color: var(--orange); }
+  .topic input:checked + span { background: var(--orange); border-color: var(--orange); color: var(--ink); }
+  .topic input:focus-visible + span { outline: 2px solid var(--orange); outline-offset: 2px; }
+  .form-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.2rem; }
+
+  @media (max-width: 1100px) {
+    .team-grid { grid-template-columns: repeat(3, 1fr); }
+    .entry-grid { grid-template-columns: 1fr; }
+    .entry { min-height: 340px; }
+    .entry-house { width: 40%; right: 4%; }
+    .entry-iso { width: 42%; }
+  }
+  @media (max-width: 900px) {
+    .hero-grid, .about-grid, .process-grid, .contact-grid { grid-template-columns: 1fr; }
+    .about-text { padding-top: 0; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(3) { padding-left: 0; border-left: 0; }
+    .stat { padding-bottom: 1.2rem; }
+    .hero-fig .frame { aspect-ratio: 4 / 3; }
+    .about-fig .frame { aspect-ratio: 4 / 3; }
+    .process-fig .frame { aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 700px) {
+    .hide-sm { display: none; }
+    .quick { grid-template-columns: 1fr; }
+    .quick-item + .quick-item { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+    .team-grid { grid-template-columns: 1fr 1fr; gap: 2rem 0.8rem; }
+    .person.is-lead { grid-row: span 1; }
+    .person.is-lead .person-media { aspect-ratio: 4 / 4.2; min-height: 0; flex: none; }
+    .entry-thumbs { width: 56%; }
+    .person-name { font-size: 1.25rem; }
+    .slider-ctrl { justify-content: space-between; width: 100%; }
+    .slide { width: 82vw; }
+    .steps { grid-template-columns: 1fr; }
+    .steps li:nth-child(even) { padding-left: 0; border-left: 0; }
+    .contact-direct { grid-template-columns: 1fr; }
+    .form-foot { flex-direction: column; align-items: stretch; }
+    .form-foot .btn { justify-content: center; }
+    .entry-house { width: 52%; right: -6%; }
+  }
+</style>
+
+<script>
+  // Listings slider
+  const slider = document.querySelector<HTMLElement>('[data-slider]');
+  const progress = document.querySelector<HTMLElement>('[data-progress]');
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-slide]');
+  if (slider) {
+    const update = () => {
+      const max = slider.scrollWidth - slider.clientWidth;
+      const ratio = max > 0 ? slider.scrollLeft / max : 0;
+      const visible = slider.clientWidth / slider.scrollWidth;
+      if (progress) progress.style.width = `${Math.max(visible, ratio) * 100}%`;
+      btns[0].disabled = slider.scrollLeft < 8;
+      btns[1].disabled = slider.scrollLeft > max - 8;
+    };
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const card = slider.querySelector<HTMLElement>('.slide');
+      const step = (card?.offsetWidth ?? 360) + 20;
+      slider.scrollBy({ left: step * Number(b.dataset.slide), behavior: 'smooth' });
+    }));
+    slider.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  // Team filter
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const people = document.querySelectorAll<HTMLElement>('.person');
+  chips.forEach((c) => c.addEventListener('click', () => {
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    const f = c.dataset.filter;
+    people.forEach((p) => {
+      p.hidden = !(f === 'all' || p.dataset.group === f);
+      if (!p.hidden) p.classList.add('in');
+    });
+  }));
+</script>
